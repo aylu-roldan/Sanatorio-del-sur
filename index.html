@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanatorio del Sur - Aplicación Accesible Unificada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- MARCO DE IPHONE 15 PRO -->
+  <div class="iphone-emulator" id="app-emulator">
+    
+    <!-- Dynamic Island -->
+    <div class="dynamic-island" aria-hidden="true">
+      <div class="camera-lens"></div>
+    </div>
+
+    <!-- Status Bar iOS -->
+    <div class="status-bar" aria-hidden="true">
+      <span>9:41</span>
+      <div class="status-icons">
+        <span class="material-symbols-outlined" style="font-size:16px;">signal_cellular_alt</span>
+        <span class="material-symbols-outlined" style="font-size:16px;">wifi</span>
+        <span class="material-symbols-outlined" style="font-size:16px;">battery_full</span>
+      </div>
+    </div>
+
+    <!-- OVERLAY Y MENÚ HAMBURGUESA / ACCESIBILIDAD DRAWER -->
+    <div id="hamburger-overlay" class="menu-overlay" onclick="toggleMenu(false)"></div>
+    
+    <aside id="hamburger-drawer" class="menu-drawer">
+      <div class="drawer-header">
+        <h3 class="drawer-title">Accesibilidad & Modos</h3>
+        <button class="btn-nav-icon" aria-label="Cerrar menú" onclick="toggleMenu(false)">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Opción Alto Contraste -->
+        <div class="drawer-option-card" onclick="toggleHighContrast()">
+          <div class="option-icon-bubble">
+            <span class="material-symbols-outlined">dark_mode</span>
+          </div>
+          <div class="option-text-block">
+            <strong>Alto Contraste</strong>
+          </div>
+          <label class="switch-toggle" onclick="event.stopPropagation()">
+            <input type="checkbox" id="toggle-dark-mode" onchange="toggleHighContrast()">
+            <span class="slider-round"></span>
+          </label>
+        </div>
+
+        <!-- Opción 1: Versión Estándar -->
+        <div id="btn-mode-standard" class="drawer-option-card active-mode" onclick="switchAppMode('standard')">
+          <div class="option-icon-bubble">
+            <span class="material-symbols-outlined">format_list_bulleted</span>
+          </div>
+          <div class="option-text-block">
+            <strong>Versión Estándar</strong>
+          </div>
+        </div>
+
+        <!-- Opción 2: Versión SAAC -->
+        <div id="btn-mode-saac" class="drawer-option-card" onclick="switchAppMode('saac')">
+          <div class="option-icon-bubble">
+            <span class="material-symbols-outlined">grid_view</span>
+          </div>
+          <div class="option-text-block">
+            <strong>Versión SAAC</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- VIEWPORT DE PANTALLAS UNIFICADAS -->
+    <div class="screens-viewport">
+
+      <!-- PANTALLA 1: INICIO -->
+      <section id="screen-1" class="screen active">
+        <main class="content-body inicio-content">
+          
+          <div class="brand-container">
+            <img src="svg-01.svg" class="brand-logo-img" alt="Logo Sanatorio del Sur">
+            <div class="brand-text-block">
+              <h2 class="brand-title">Sanatorio del Sur</h2>
+              <span class="brand-sub">CENTRO MÉDICO</span>
+            </div>
+          </div>
+
+          <div class="hero-middle-section">
+            <h1 class="hero-main-title">Bienvenido a<br><span class="highlight-green">Sanatorio Del Sur</span></h1>
+            <p class="hero-sub-title">Tu salud es nuestra prioridad</p>
+
+            <button class="btn-primary" onclick="goToScreen(2)">
+              Solicitar Nuevo Turno
+            </button>
+          </div>
+
+          <div class="voice-bottom-section">
+            <p class="voice-hint-text-centered">Presiona para usar el asistente de voz</p>
+            <button class="fab-mic-centered" aria-label="Abrir asistente de voz" onclick="goToScreen('assistant')">
+              <span class="material-symbols-outlined" style="font-size:28px;">mic</span>
+            </button>
+          </div>
+
+        </main>
+      </section>
+
+
+      <!-- PANTALLA ASISTENTE DE VOZ -->
+      <section id="screen-assistant" class="screen">
+        <header class="app-nav">
+          <button class="btn-nav-icon" aria-label="Volver" onclick="goToScreen(1)">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button class="btn-nav-icon" aria-label="Menú" onclick="toggleMenu(true)">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </header>
+
+        <main class="content-body">
+          <div class="brand-container" style="margin-bottom: 6px;">
+            <img src="svg-01.svg" class="brand-logo-img" alt="Logo Sanatorio del Sur">
+            <div class="brand-text-block">
+              <h2 class="brand-title">Sanatorio del Sur</h2>
+              <span class="brand-sub">CENTRO MÉDICO</span>
+            </div>
+          </div>
+
+          <p class="chat-timestamp">Hoy, 10:42</p>
+
+          <div id="chat-dynamic-container" class="chat-container"></div>
+
+          <div class="assistant-active-zone">
+            <div class="voice-sphere-glowing" onclick="startListening()">
+              <span class="material-symbols-outlined" style="font-size:32px;">mic</span>
+            </div>
+
+            <span class="listening-bold-text">Escuchando...</span>
+            <span class="cancel-touch-text">Toca para cancelar</span>
+
+            <button class="btn-stop-circle" aria-label="Cancelar" onclick="stopListening()">
+              <div class="stop-filled-square"></div>
+            </button>
+          </div>
+
+        </main>
+      </section>
+
+
+      <!-- PANTALLA 2: ESPECIALIDADES (ESTÁNDAR & MODO SAAC UNIFICADOS) -->
+      <section id="screen-2" class="screen">
+        <header class="app-nav">
+          <button class="btn-nav-icon" aria-label="Volver" onclick="goToScreen(1)">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button class="btn-nav-icon" aria-label="Menú" onclick="toggleMenu(true)">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </header>
+
+        <main class="content-body">
+          <h1 class="screen-title">Seleccione una especialidad</h1>
+          <p class="screen-subtitle">Elige el área médica que necesitas para continuar.</p>
+
+          <!-- VISTA 1: LISTA ESTÁNDAR -->
+          <div id="standard-specialty-view" class="specialty-list-scroll">
+            <div class="specialty-card selected" onclick="selectCard(this, 'Cardiología')">
+              <div class="card-icon-bubble">
+                <span class="material-symbols-outlined">ecg_heart</span>
+              </div>
+              <span class="card-title-text">Cardiología</span>
+            </div>
+
+            <div class="specialty-card" onclick="selectCard(this, 'Neurología')">
+              <div class="card-icon-bubble">
+                <span class="material-symbols-outlined">psychology</span>
+              </div>
+              <span class="card-title-text">Neurología</span>
+            </div>
+
+            <div class="specialty-card" onclick="selectCard(this, 'Medicina General')">
+              <div class="card-icon-bubble">
+                <span class="material-symbols-outlined">stethoscope</span>
+              </div>
+              <span class="card-title-text">Medicina General</span>
+            </div>
+
+            <div class="specialty-card" onclick="selectCard(this, 'Pediatría')">
+              <div class="card-icon-bubble">
+                <span class="material-symbols-outlined">child_care</span>
+              </div>
+              <span class="card-title-text">Pediatría</span>
+            </div>
+
+            <div class="specialty-card" onclick="selectCard(this, 'Análisis Clínicos')">
+              <div class="card-icon-bubble">
+                <span class="material-symbols-outlined">science</span>
+              </div>
+              <span class="card-title-text">Análisis Clínicos</span>
+            </div>
+
+            <div class="specialty-card" onclick="selectCard(this, 'Traumatología')">
+              <div class="card-icon-bubble">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 10h-4V4a2 2 0 0 0-4 0v6H4a2 2 0 0 0 0 4h6v6a2 2 0 0 0 4 0v-6h4a2 2 0 0 0 0-4z"/>
+                </svg>
+              </div>
+              <span class="card-title-text">Traumatología</span>
+            </div>
+          </div>
+
+          <!-- VISTA 2: GRILLA DE PICTOGRAMAS SAAC (FIDELIDAD FIGMA 2.SAAC) -->
+          <div id="saac-specialty-view" class="saac-pictogram-grid" style="display:none;">
+            <button class="saac-card-button selected" onclick="selectCard(this, 'Cardiología')">
+              <div class="saac-icon-container">
+                <span class="material-symbols-outlined">ecg_heart</span>
+              </div>
+              <span class="saac-card-label">Cardiología</span>
+            </button>
+
+            <button class="saac-card-button" onclick="selectCard(this, 'Neurología')">
+              <div class="saac-icon-container">
+                <span class="material-symbols-outlined">psychology</span>
+              </div>
+              <span class="saac-card-label">Neurología</span>
+            </button>
+
+            <button class="saac-card-button" onclick="selectCard(this, 'Medicina General')">
+              <div class="saac-icon-container">
+                <span class="material-symbols-outlined">stethoscope</span>
+              </div>
+              <span class="saac-card-label">Medicina Gral.</span>
+            </button>
+
+            <button class="saac-card-button" onclick="selectCard(this, 'Análisis')">
+              <div class="saac-icon-container">
+                <span class="material-symbols-outlined">science</span>
+              </div>
+              <span class="saac-card-label">Analisís</span>
+            </button>
+
+            <button class="saac-card-button" onclick="selectCard(this, 'Pediatría')">
+              <div class="saac-icon-container">
+                <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                  <line x1="9" y1="9" x2="9.01" y2="9"/>
+                  <line x1="15" y1="9" x2="15.01" y2="9"/>
+                </svg>
+              </div>
+              <span class="saac-card-label">Pediatria</span>
+            </button>
+
+            <button class="saac-card-button" onclick="selectCard(this, 'Traumatología')">
+              <div class="saac-icon-container">
+                <span class="material-symbols-outlined">accessibility_new</span>
+              </div>
+              <span class="saac-card-label">Traumatología</span>
+            </button>
+
+            <button class="saac-card-button" onclick="selectCard(this, 'Oftalmología')">
+              <div class="saac-icon-container">
+                <span class="material-symbols-outlined">visibility</span>
+              </div>
+              <span class="saac-card-label">Oftalmología</span>
+            </button>
+
+            <button class="saac-card-button" onclick="selectCard(this, 'Odontología')">
+              <div class="saac-icon-container">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0D7C66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2C8.5 2 6 4 6 7.5c0 3 1.5 7 2.5 10 .8 2.2 1.5 3.5 2.5 3.5s1.2-1 2-3.5c.8 2.5 1 3.5 2 3.5s1.7-1.3 2.5-3.5c1-3 2.5-7 2.5-10C20 4 15.5 2 12 2z"/>
+                </svg>
+              </div>
+              <span class="saac-card-label">Odontología</span>
+            </button>
+          </div>
+
+        </main>
+
+        <div class="fixed-bottom-bar">
+          <button class="btn-primary" onclick="goToScreen(3)">Continuar</button>
+        </div>
+      </section>
+
+
+      <!-- PANTALLA 3: RESERVACIÓN (ESTÁNDAR & MODO SAAC 3.SAAC FIGMA) -->
+      <section id="screen-3" class="screen">
+        <header class="app-nav">
+          <button class="btn-nav-icon" aria-label="Volver" onclick="goToScreen(2)">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <span id="title-spec-header" class="nav-title">Cardiología</span>
+          <button class="btn-nav-icon" aria-label="Menú" onclick="toggleMenu(true)">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </header>
+
+        <main class="content-body">
+          
+          <!-- VISTA 1: RESERVACIÓN ESTÁNDAR -->
+          <div id="standard-booking-view">
+            <div class="form-section">
+              <label class="section-label">Seleccionar Médico</label>
+              <select class="doctor-select-box" onchange="selectedDoctor = this.value">
+                <option value="Dr. Juan García">Dr. Juan García</option>
+                <option value="Dra. Lucía Ruiz">Dra. Lucía Ruiz</option>
+                <option value="Dr. Valentín Martínez">Dr. Valentín Martínez</option>
+              </select>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label">Seleccionar Fecha</label>
+              <div class="calendar-card-box">
+                <div class="calendar-header-nav">
+                  <button class="btn-nav-icon" style="width:30px;height:30px;">
+                    <span class="material-symbols-outlined" style="font-size:18px;">chevron_left</span>
+                  </button>
+                  <span class="calendar-month-title">Julio De 2026</span>
+                  <button class="btn-nav-icon" style="width:30px;height:30px;">
+                    <span class="material-symbols-outlined" style="font-size:18px;">chevron_right</span>
+                  </button>
+                </div>
+                
+                <div class="calendar-grid-table">
+                  <span class="day-head-cell">L</span><span class="day-head-cell">M</span><span class="day-head-cell">M</span><span class="day-head-cell">J</span><span class="day-head-cell">V</span><span class="day-head-cell">S</span><span class="day-head-cell">D</span>
+                  <span class="day-num-cell muted">29</span><span class="day-num-cell muted">30</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '1')">1</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '2')">2</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '3')">3</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '4')">4</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '5')">5</span>
+                  
+                  <span class="day-num-cell" onclick="selectDate(this, '6')">6</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '7')">7</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '8')">8</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '9')">9</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '10')">10</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '11')">11</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '12')">12</span>
+                  
+                  <span class="day-num-cell" onclick="selectDate(this, '13')">13</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '14')">14</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '15')">15</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '16')">16</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '17')">17</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '18')">18</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '19')">19</span>
+                  
+                  <span class="day-num-cell" onclick="selectDate(this, '20')">20</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '21')">21</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '22')">22</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '23')">23</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '24')">24</span>
+                  <span class="day-num-cell selected" onclick="selectDate(this, '25')">25</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '26')">26</span>
+                  
+                  <span class="day-num-cell" onclick="selectDate(this, '27')">27</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '28')">28</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '29')">29</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '30')">30</span>
+                  <span class="day-num-cell" onclick="selectDate(this, '31')">31</span>
+                  <span class="day-num-cell muted">1</span><span class="day-num-cell muted">2</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label">Seleccionar Hora</label>
+              <div class="time-chips-scroll">
+                <button class="time-chip-btn" onclick="selectTime(this, '08:30 hs.')">08:30</button>
+                <button class="time-chip-btn" onclick="selectTime(this, '09:00 hs.')">09:00</button>
+                <button class="time-chip-btn" onclick="selectTime(this, '09:30 hs.')">09:30</button>
+                <button class="time-chip-btn selected" onclick="selectTime(this, '10:00 hs.')">10:00</button>
+                <button class="time-chip-btn" onclick="selectTime(this, '11:00 hs.')">11:00</button>
+                <button class="time-chip-btn" onclick="selectTime(this, '11:30 hs.')">11:30</button>
+                <button class="time-chip-btn" onclick="selectTime(this, '12:00 hs.')">12:00</button>
+                <button class="time-chip-btn" onclick="selectTime(this, '16:00 hs.')">16:00</button>
+                <button class="time-chip-btn" onclick="selectTime(this, '16:30 hs.')">16:30</button>
+                <button class="time-chip-btn" onclick="selectTime(this, '17:00 hs.')">17:00</button>
+              </div>
+              <p class="hint-microtext">Desliza para ver más horarios disponibles.</p>
+            </div>
+          </div>
+
+          <!-- VISTA 2: RESERVACIÓN SAAC (FRAME 3.SAAC FIGMA) -->
+          <div id="saac-booking-view" style="display:none;">
+            <div class="form-section">
+              <label class="section-label">Seleccionar Médico</label>
+              <div class="doctors-stack-saac">
+                <button class="doc-card-saac selected" onclick="selectSaacDoctor(this, 'Dr. Juan García')">
+                  <div class="doc-avatar-bubble">
+                    <span class="material-symbols-outlined">account_circle</span>
+                  </div>
+                  <span>Dr. Juan García</span>
+                </button>
+
+                <button class="doc-card-saac" onclick="selectSaacDoctor(this, 'Dra. Lucía Ruiz')">
+                  <div class="doc-avatar-bubble">
+                    <span class="material-symbols-outlined">account_circle</span>
+                  </div>
+                  <span>Dra. Lucía Ruiz</span>
+                </button>
+
+                <button class="doc-card-saac" onclick="selectSaacDoctor(this, 'Dr. Valentín Martinez')">
+                  <div class="doc-avatar-bubble">
+                    <span class="material-symbols-outlined">account_circle</span>
+                  </div>
+                  <span>Dr. Valentín Martinez</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label">Seleccionar Fecha</label>
+              <div class="calendar-header-nav" style="justify-content:center;gap:24px;margin-bottom:12px;">
+                <span class="material-symbols-outlined" style="font-size:20px;color:#0D7C66;cursor:pointer;">chevron_left</span>
+                <span class="calendar-month-title" style="color:#1E293B;font-size:16px;">Julio De 2026</span>
+                <span class="material-symbols-outlined" style="font-size:20px;color:#0D7C66;cursor:pointer;">chevron_right</span>
+              </div>
+
+              <div class="day-strip-scroll">
+                <button class="day-card-saac" onclick="selectSaacDay(this, 'Viernes, 24 de Julio de 2026')">
+                  <span class="day-card-num">24</span>
+                  <span class="day-card-name">Viernes</span>
+                </button>
+
+                <button class="day-card-saac selected" onclick="selectSaacDay(this, 'Sábado, 25 de Julio de 2026')">
+                  <span class="day-card-num">25</span>
+                  <span class="day-card-name">Sábado</span>
+                </button>
+
+                <button class="day-card-saac" onclick="selectSaacDay(this, 'Lunes, 27 de Julio de 2026')">
+                  <span class="day-card-num">27</span>
+                  <span class="day-card-name">Lunes</span>
+                </button>
+
+                <button class="day-card-saac" onclick="selectSaacDay(this, 'Martes, 28 de Julio de 2026')">
+                  <span class="day-card-num">28</span>
+                  <span class="day-card-name">Martes</span>
+                </button>
+              </div>
+              <p class="hint-microtext">Desliza para ver más fechas disponibles.</p>
+            </div>
+
+            <div class="form-section">
+              <label class="section-label">Seleccionar Hora</label>
+              <div class="time-grid-saac">
+                <button class="time-btn-saac" onclick="selectTime(this, '09:00 hs.')">09:00</button>
+                <button class="time-btn-saac" onclick="selectTime(this, '09:30 hs.')">09:30</button>
+                <button class="time-btn-saac selected" onclick="selectTime(this, '10:00 hs.')">10:00</button>
+                <button class="time-btn-saac" onclick="selectTime(this, '10:30 hs.')">10:30</button>
+                <button class="time-btn-saac" onclick="selectTime(this, '11:30 hs.')">11:30</button>
+                <button class="time-btn-saac" onclick="selectTime(this, '14:00 hs.')">14:00</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-stack" style="margin-top: 10px;">
+            <button class="btn-primary" onclick="goToScreen(4)">Confirmar</button>
+            <button class="btn-secondary" onclick="goToScreen(2)">Cancelar</button>
+          </div>
+        </main>
+      </section>
+
+
+      <!-- PANTALLA 4: CONFIRMACIÓN DE TURNO -->
+      <section id="screen-4" class="screen">
+        <header class="app-nav">
+          <button class="btn-nav-icon" aria-label="Volver" onclick="goToScreen(3)">
+            <span class="material-symbols-outlined">chevron_left</span>
+          </button>
+          <button class="btn-nav-icon" aria-label="Menú" onclick="toggleMenu(true)">
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </header>
+
+        <main class="content-body">
+          
+          <div class="success-badge-circle">
+            <span class="material-symbols-outlined" style="font-size:36px;color:#FFFFFF;">check</span>
+          </div>
+
+          <h1 class="screen-title" style="text-align:center; margin-top:0;">Turno confirmado</h1>
+          <p class="screen-subtitle" style="text-align:center; margin-bottom:20px;">Tu cita ha sido reservada con éxito.</p>
+
+          <div class="appointment-summary-card">
+            <div class="summary-item-row">
+              <div class="summary-icon-bubble">
+                <span class="material-symbols-outlined">ecg_heart</span>
+              </div>
+              <div>
+                <strong id="out-doctor" class="summary-info-title">Dr. Juan García</strong>
+                <p id="out-specialty" class="summary-info-sub">Cardiología</p>
+              </div>
+            </div>
+
+            <div class="summary-item-row">
+              <div class="summary-icon-bubble">
+                <span class="material-symbols-outlined">calendar_today</span>
+              </div>
+              <div>
+                <span class="summary-info-sub">Fecha</span>
+                <p id="out-date" class="summary-info-title">Sábado, 25 de Julio de 2026</p>
+              </div>
+            </div>
+
+            <div class="summary-two-cols">
+              <div class="summary-col-item">
+                <div class="summary-icon-bubble">
+                  <span class="material-symbols-outlined">schedule</span>
+                </div>
+                <div>
+                  <span class="summary-info-sub">Hora</span>
+                  <p id="out-time" class="summary-info-title">10:00 hs.</p>
+                </div>
+              </div>
+
+              <div class="summary-col-item">
+                <div class="summary-icon-bubble">
+                  <span class="material-symbols-outlined">notifications</span>
+                </div>
+                <div>
+                  <span class="summary-info-sub">Consultorio</span>
+                  <p class="summary-info-title">4</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="notice-info-banner">
+            <span class="material-symbols-outlined">mail</span>
+            <span>Te enviaremos un recordatorio a tu correo electrónico. Revisa tu carpeta de Spam.</span>
+          </div>
+
+          <div class="btn-stack">
+            <button class="btn-primary" onclick="goToScreen(1)">Inicio</button>
+            <button class="btn-secondary" onclick="alert('Se ha enviado el comprobante a tu correo.')">Ver mis turnos</button>
+          </div>
+
+        </main>
+      </section>
+
+    </div>
+
+    <!-- Home Indicator iOS -->
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

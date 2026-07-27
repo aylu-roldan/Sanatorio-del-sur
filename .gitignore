@@ -1,0 +1,18 @@
+# Entorno y claves secretas
+.env
+.env.local
+.env.*.local
+*.env
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs y temporales
+*.log
+npm-debug.log*
+
+# Editores e IDEs
+.vscode/
+.idea/
